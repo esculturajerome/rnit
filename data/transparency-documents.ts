@@ -65,7 +65,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Request for Quotation #21 of tools and equipment for the UTPRAS registration of Commercial Air-Conditioning Installation Servicing NC III use",
     href: documentLink(
-      "03-06-2026 Request for Quotation #21 of Tools and equipment for the UTPRAS registration of Commercial air-conditioning Installation Servicing NC III use.pdf",
+      "03-06-2026 Request for Quotation No.21 of Tools and equipment for the UTPRAS registration of Commercial air-conditioning Installation Servicing NC III use.pdf",
     ),
   },
   {
@@ -73,7 +73,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Purchase Request #22 of supplies and materials for the registration of Automotive Servicing NC III and NC IV",
     href: documentLink(
-      "03-06-2026 Purchase Request #22 of supplies and materials for the registration of Automotive Servicing NC III and NC IV.pdf",
+      "03-06-2026 Purchase Request No.22 of supplies and materials for the registration of Automotive Servicing NC III and NC IV.pdf",
     ),
   },
   {
@@ -81,7 +81,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Purchase Request #21 of tools and equipment for the UTPRAS registration of Commercial Air-Conditioning Installation Servicing NC III use",
     href: documentLink(
-      "03-06-2026 Purchase Request #21 of Tools and equipment for the UTPRAS registration of Commercial air-conditioning Installation Servicing NC III use.pdf",
+      "03-06-2026 Purchase Request No.21 of Tools and equipment for the UTPRAS registration of Commercial air-conditioning Installation Servicing NC III use.pdf",
     ),
   },
   {
@@ -105,7 +105,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Request for Quotation #20 of supplies and materials for the program registration of SMAW NC IV",
     href: documentLink(
-      "03-06-2026 Request for Quotation # 20 of supplies and materials for the program registration of SMAW NC IV.pdf",
+      "03-06-2026 Request for Quotation No. 20 of supplies and materials for the program registration of SMAW NC IV.pdf",
     ),
   },
   {
@@ -113,7 +113,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Request for Quotation #22 of supplies and materials for the registration of Automotive Servicing NC III and NC IV",
     href: documentLink(
-      "03-06-2026 Request Quotation #22 of supplies and materials for the registration of Automotive Servicing NC III and NC IV.pdf",
+      "03-06-2026 Request Quotation No.22 of supplies and materials for the registration of Automotive Servicing NC III and NC IV.pdf",
     ),
   },
   {
@@ -121,7 +121,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Request for Quotation #20 of supplies and materials for the program registration of SMAW NC IV",
     href: documentLink(
-      "03-06-2026 Request Quotation#20 of supplies and materials for the program registration of SMAW NC IV.pdf",
+      "03-06-2026 Request QuotationNo.20 of supplies and materials for the program registration of SMAW NC IV.pdf",
     ),
   },
   {
@@ -129,7 +129,7 @@ export const philgepsPostings: TransparencyDocument[] = [
     title:
       "Purchase Request #20 of supplies and materials for the program registration of SMAW NC IV",
     href: documentLink(
-      "03-06-2026 Purchase Request #20 of supplies and materials for the program registration of SMAW NC IV.pdf",
+      "03-06-2026 Purchase Request No.20 of supplies and materials for the program registration of SMAW NC IV.pdf",
     ),
   },
 ];
