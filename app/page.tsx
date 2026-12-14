@@ -1,10 +1,9 @@
 import { FeatureBlogs } from "@/components/feature-blogs";
-import { Hero } from "@/components/rnit-hero";
+import { RnitNavHero } from "@/components/rnit-nav-hero";
 import { Reveal } from "@/components/framer-wrapper";
 import ThreeColumn from "@/components/three-column";
 import FullWidth from "@/components/full-width";
 import ProgramsGrid from "@/components/programs-grid";
-import DownloadSection from "@/components/download-section";
 import FullWidthWithText from "@/components/full-width-with-text";
 import fs from "fs";
 import path from "path";
@@ -39,18 +38,15 @@ function getBlogPosts() {
 export default function Home() {
   const allPosts = getBlogPosts();
   return (
-    <main>
-      <Hero />
-
-      <Reveal>
-        <ThreeColumn />
-      </Reveal>
+    <>
+      <div className="-mt-20">
+        <RnitNavHero />
+      </div>
       <Reveal>
         <section className="wrapper__wide py-12">
           <VerticalTabs />
         </section>
       </Reveal>
-
       <Reveal>
         <FullWidth
           title="How Do Skills Change Lives?"
@@ -71,15 +67,6 @@ export default function Home() {
       <Reveal>
         <FullWidthWithText />
       </Reveal>
-
-      <section className="wrapper__wide lg:py-12">
-        <Reveal>
-          <DownloadSection
-            title="Download our Assessment Fees"
-            file='assessment-fee-2024.pdf'
-          />
-        </Reveal>
-      </section>
-    </main>
+    </>
   );
 }
