@@ -7,7 +7,14 @@ import { Menu } from "lucide-react"
 import { usePathname } from "next/navigation"
 
 import { cn } from "@/lib/utils"
-import { NavigationMenu } from "@/components/ui/navigation-menu"
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
 import { Button } from "./ui/button"
 import {
   Sheet,
@@ -49,6 +56,7 @@ export function RnitNavBar() {
 
   return (
     <NavigationMenu
+      viewport={false}
       className={cn(
         "fixed z-50 flex justify-between items-center px-4 py-3 transition-all duration-300 w-full",
         // For pages with background images, use transparent until scroll
@@ -82,23 +90,66 @@ export function RnitNavBar() {
 
         {/* Middle: Navigation Links - Desktop only */}
         <div className="hidden lg:flex gap-1">
-          {navLinks.map((link) => (
-            <Button
-              key={link.href}
-              variant='ghost'
-              asChild
-              className={cn(
-                "transition-colors duration-300 text-white",
-                isScrolled
-                  ? "hover:bg-white/20"
-                  : "hover:bg-white/10"
-              )}
-            >
-              <Link href={link.href}>
-                {link.label}
-              </Link>
-            </Button>
-          ))}
+          <NavigationMenuList>
+            {navLinks.map((link) => (
+              <React.Fragment key={link.href}>
+                <NavigationMenuItem>
+                  <Button
+                    variant='ghost'
+                    asChild
+                    className={cn(
+                      "transition-colors duration-300 text-white",
+                      isScrolled
+                        ? "hover:bg-white/20"
+                        : "hover:bg-white/10"
+                    )}
+                  >
+                    <Link href={link.href}>
+                      {link.label}
+                    </Link>
+                  </Button>
+                </NavigationMenuItem>
+                {link.href === "/about" && (
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger
+                      className={cn(
+                        "h-9 bg-transparent text-white transition-colors duration-300",
+                        isScrolled
+                          ? "hover:bg-white/20"
+                          : "hover:bg-white/10"
+                      )}
+                    >
+                      Transparency
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="left-auto right-0 mt-1 min-w-64 bg-white text-foreground">
+                      <ul className="grid gap-0.5">
+                        <li>
+                          <NavigationMenuLink
+                            asChild
+                            className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <Link href="/transparency/philgeps-posting">
+                              PhilGEPS Posting
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                        <li>
+                          <NavigationMenuLink
+                            asChild
+                            className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <Link href="/transparency/annual-procurement-plan">
+                              Annual Procurement Plan
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      </ul>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                )}
+              </React.Fragment>
+            ))}
+          </NavigationMenuList>
         </div>
 
         {/* Right: Enrollment & Assessment Buttons */}
@@ -153,17 +204,42 @@ export function RnitNavBar() {
                 </SheetHeader>
                 <nav className="flex flex-col space-y-3">
                   {navLinks.map((link) => (
-                    <SheetClose key={link.href} asChild>
-                      <Link
-                        href={link.href}
-                        className={cn(
-                          "block px-3 py-3 text-base font-medium",
-                          "hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
-                        )}
-                      >
-                        {link.label}
-                      </Link>
-                    </SheetClose>
+                    <React.Fragment key={link.href}>
+                      <SheetClose asChild>
+                        <Link
+                          href={link.href}
+                          className={cn(
+                            "block px-3 py-3 text-base font-medium",
+                            "hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
+                          )}
+                        >
+                          {link.label}
+                        </Link>
+                      </SheetClose>
+                      {link.href === "/about" && (
+                        <div className="px-3 pt-2">
+                          <p className="font-semibold tracking-wide">Transparency</p>
+                          <div className="mt-2 flex flex-col border-l border-white/30 pl-3">
+                            <SheetClose asChild>
+                              <Link
+                                href="/transparency/philgeps-posting"
+                                className="py-2 text-base hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                              >
+                                PhilGEPS Posting
+                              </Link>
+                            </SheetClose>
+                            <SheetClose asChild>
+                              <Link
+                                href="/transparency/annual-procurement-plan"
+                                className="py-2 text-base hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                              >
+                                Annual Procurement Plan
+                              </Link>
+                            </SheetClose>
+                          </div>
+                        </div>
+                      )}
+                    </React.Fragment>
                   ))}
                   <SheetClose asChild>
                     <Link
