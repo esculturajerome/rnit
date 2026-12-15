@@ -53,9 +53,9 @@ export const philgepsPostings: PhilGEPSPosting[] = [
         ),
       },
       {
-        type: "Request for Quotation",
+        type: "Purchase Request",
         href: documentLink(
-          "07-03-2026 Request for Quotation of Phocopying machine for instructional use-1.pdf",
+          "07-03-2026 Purchase Request of Phocopying machine for instructional use-1.pdf",
         ),
       },
     ],
