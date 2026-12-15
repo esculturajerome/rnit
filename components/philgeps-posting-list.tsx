@@ -42,18 +42,19 @@ export function PhilGEPSPostingList({
             />
             <Input
               id="philgeps-search"
-              type="search"
+              type="text"
+              role="searchbox"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search title or date (e.g. ICT equipment, March 2026)"
-              className="h-11 rounded-lg border-slate-300 bg-white pl-10 pr-10"
+              className="h-11 rounded-xl border-primary/15 bg-white/90 pl-10 pr-10 shadow-sm"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -105,7 +106,7 @@ export function PhilGEPSPostingList({
                       href={document.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center rounded-md border border-primary/20 bg-primary/5 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="inline-flex min-h-9 items-center rounded-xl border border-primary/20 bg-primary/5 px-3 py-1.5 text-sm font-medium text-primary shadow-sm transition-colors hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       {document.type}
                       <span className="sr-only"> (opens in a new tab)</span>

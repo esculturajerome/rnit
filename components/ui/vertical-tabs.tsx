@@ -160,7 +160,7 @@ export function VerticalTabs() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5 hidden lg:flex flex-col justify-start order-2 lg:order-1">
-            <div className="flex flex-col border border-border/80 bg-white/80 shadow-sm backdrop-blur-md overflow-hidden">
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-white/80 shadow-sm backdrop-blur-md">
               {GOALS.map((goal, index) => {
                 const isActive = activeIndex === index;
                 return (
@@ -193,7 +193,7 @@ export function VerticalTabs() {
 
           <div className="lg:col-span-7 h-full order-1 lg:order-2">
             <div className="relative h-full">
-              <div className="relative bg-white border border-border/50 p-8 h-full pb-24">
+              <div className="relative h-full overflow-hidden rounded-2xl border border-border/70 bg-white/85 p-8 pb-24 shadow-sm backdrop-blur-md">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeIndex}

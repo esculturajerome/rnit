@@ -17,7 +17,7 @@ export default function FullWidthWithText() {
       />
       {/* <div className="absolute inset-0 bg-black/25" /> */}
       <div className="absolute inset-0 flex flex-col justify-start items-start px-6 md:px-16 lg:px-32 mt-20 hidden md:block">
-        <div className='bg-white text-black w-2xl p-4 px-6'>
+        <div className='w-2xl rounded-2xl border border-white/50 bg-white/95 p-4 px-6 text-black shadow-lg backdrop-blur-md'>
           <h2 className="text-3xl md:text-4xl font-medium mb-2">
             Behind Every Successful Student
           </h2>

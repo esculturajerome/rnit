@@ -79,12 +79,12 @@ export function RnitNav() {
                                         <NavigationMenuContent className="left-auto right-0 mt-1 min-w-64 bg-white text-foreground">
                                             <ul className="grid gap-0.5">
                                                 <li>
-                                                    <NavigationMenuLink asChild className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground">
+                                                    <NavigationMenuLink asChild className="rounded-lg px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground">
                                                         <Link href="/transparency/philgeps-posting">PhilGEPS Posting</Link>
                                                     </NavigationMenuLink>
                                                 </li>
                                                 <li>
-                                                    <NavigationMenuLink asChild className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground">
+                                                    <NavigationMenuLink asChild className="rounded-lg px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground">
                                                         <Link href="/transparency/annual-procurement-plan">Annual Procurement Plan</Link>
                                                     </NavigationMenuLink>
                                                 </li>

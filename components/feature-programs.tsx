@@ -84,7 +84,7 @@ export const FeaturePrograms = ({
                         <motion.div
                             key={program.id}
                             variants={itemVariants}
-                            className="group relative aspect-square overflow-hidden bg-slate-900"
+                            className="group relative aspect-square overflow-hidden rounded-2xl bg-slate-900 shadow-sm"
                         >
                             {/* Image with subtle zoom on hover */}
                             {program.image1 && (
@@ -104,7 +104,7 @@ export const FeaturePrograms = ({
                             <div className="relative z-10 flex h-full flex-col justify-between p-6 text-white">
                                 <div className="flex justify-between items-start">
                                     <BookOpenCheck className="h-8 w-8 stroke-1 text-secondary transition-transform duration-300 group-hover:-translate-y-1" />
-                                    <div className="h-6 w-6  border border-white/20 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 opacity-0 transition-opacity group-hover:opacity-100">
                                         <ArrowRight className="h-3 w-3" />
                                     </div>
                                 </div>

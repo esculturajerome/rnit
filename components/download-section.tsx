@@ -7,7 +7,7 @@ export default function DownloadSection({ title, subtext, file }: { title: strin
     <Button
       variant="outline"
       asChild
-      className="wrapper h-auto flex flex-col items-start py-3 px-4 border-2 border-black bg-white hover:bg-white text-black rounded-none transition-all group"
+      className="wrapper h-auto flex flex-col items-start rounded-2xl border border-primary/15 bg-white/90 px-4 py-3 text-foreground shadow-sm transition-all group hover:border-primary/30 hover:bg-white hover:shadow-md"
     >
       <Link
         href={`/documents/${file}`}

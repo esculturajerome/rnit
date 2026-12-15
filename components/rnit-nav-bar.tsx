@@ -121,12 +121,12 @@ export function RnitNavBar() {
                     >
                       Transparency
                     </NavigationMenuTrigger>
-                    <NavigationMenuContent className="left-auto right-0 mt-1 min-w-64 bg-white text-foreground">
+                    <NavigationMenuContent className="left-auto right-0 mt-1 min-w-64 rounded-xl border border-border/70 bg-white/95 p-2 text-foreground shadow-lg backdrop-blur-md">
                       <ul className="grid gap-0.5">
                         <li>
                           <NavigationMenuLink
                             asChild
-                            className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
+                            className="rounded-lg px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
                           >
                             <Link href="/transparency">
                               Transparency directory
@@ -136,7 +136,7 @@ export function RnitNavBar() {
                         <li>
                           <NavigationMenuLink
                             asChild
-                            className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
+                            className="rounded-lg px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
                           >
                             <Link href="/transparency/philgeps-posting">
                               PhilGEPS Posting
@@ -146,7 +146,7 @@ export function RnitNavBar() {
                         <li>
                           <NavigationMenuLink
                             asChild
-                            className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
+                            className="rounded-lg px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
                           >
                             <Link href="/transparency/annual-procurement-plan">
                               Annual Procurement Plan
@@ -207,7 +207,7 @@ export function RnitNavBar() {
               </SheetTrigger>
               <SheetContent
                 side="top"
-                className="w-full h-auto bg-primary text-white border-b border-white/20 p-6 flex flex-col"
+                className="flex h-auto w-full flex-col rounded-b-2xl border-b border-white/20 bg-primary p-6 text-white shadow-xl"
               >
                 <SheetHeader className="flex flex-row justify-between items-center mb-6">
                   <SheetTitle className="text-white hidden">Menu</SheetTitle>

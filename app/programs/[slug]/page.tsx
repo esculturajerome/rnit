@@ -80,7 +80,7 @@ export default function ProgramDetailPage() {
                             {program.qualifications.map((qual, i) => {
                                 const images = getValidImages(qual)
                                 return (
-                                    <div key={i} className="flex flex-col bg-card border  overflow-hidden">
+                                    <div key={i} className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/95 shadow-sm backdrop-blur-sm">
                                         <div className="w-full">
                                             {images.length > 0 ? (
                                                 <Carousel opts={{ loop: images.length > 1 }} className="w-full group/carousel">

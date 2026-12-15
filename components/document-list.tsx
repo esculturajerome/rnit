@@ -13,14 +13,14 @@ export function DocumentList({
 }: DocumentListProps) {
   if (documents.length === 0) {
     return (
-      <p className="border border-border bg-white px-5 py-6 text-muted-foreground">
+      <p className="rounded-2xl border border-border/70 bg-white/90 px-5 py-6 text-muted-foreground shadow-sm">
         {emptyMessage}
       </p>
     );
   }
 
   return (
-    <div className="overflow-hidden border border-border bg-white">
+    <div className="overflow-hidden rounded-2xl border border-border/70 bg-white/90 shadow-sm">
       {showDate && (
         <div className="hidden grid-cols-[12rem_minmax(0,1fr)] gap-6 border-b border-border bg-muted px-5 py-3 text-sm font-semibold text-foreground sm:grid">
           <span>Date</span>
@@ -45,7 +45,7 @@ export function DocumentList({
                 href={document.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap font-medium text-blue-700 underline decoration-transparent underline-offset-4 transition-colors hover:text-blue-900 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex whitespace-nowrap font-medium text-primary underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 View File
                 <span className="sr-only"> (opens in a new tab)</span>

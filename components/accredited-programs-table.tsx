@@ -1,155 +1,241 @@
-// /Users/jescultura/projects/rnit/components/accredited-programs-table.tsx
-"use client"; // Make this a Client Component
-import React from 'react';
+"use client";
+
+import { useId, useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
+
+import { Input } from "@/components/ui/input";
 import {
     Table,
     TableBody,
-    TableCaption,
     TableCell,
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table"; // Assuming shadcn/ui components are in @/components/ui
+} from "@/components/ui/table";
 import {
     Tabs,
     TabsContent,
     TabsList,
     TabsTrigger,
-} from "@/components/ui/tabs"; // Assuming shadcn/ui components are in @/components/ui
+} from "@/components/ui/tabs";
 
-// --- Type Definitions ---
-
-/**
- * Defines the structure for a column in the data table.
- */
 interface ColumnDefinition {
     label: string;
-    field: string; // Used for unique keys, potentially for sorting or other metadata
-    sort: "asc" | "desc" | string; // Accommodates existing 'asc' and future sorting
+    field: string;
+    sort: "asc" | "desc" | string;
 }
 
-/**
- * Represents a generic row in the data table.
- * Data for columns is accessed via keys like 'row1', 'row2', etc.
- */
 interface DataRow {
-    // Allows any string key, expecting 'row1', 'row2', ...
-    // All values are expected to be strings based on the provided data.
     [key: string]: string;
 }
 
-/**
- * Defines the structure for a complete dataset (e.g., UTPRASData, assessmentData).
- */
 interface DataSet {
     columns: ColumnDefinition[];
     rows: DataRow[];
 }
 
-/**
- * Props for the AccreditedProgramsTable component.
- * It expects three distinct datasets.
- */
 export interface AccreditedProgramsTableProps {
     utprasData: DataSet;
     assessmentData: DataSet;
     programsData: DataSet;
-    title?: string; // Optional title for the entire tabbed section
+    title?: string;
 }
-
-// --- Helper Component for Rendering a Single Table ---
 
 interface SingleTableDisplayProps {
     dataset: DataSet;
-    caption?: string; // Optional caption for the individual table
+    caption: string;
 }
 
-const SingleTableDisplay: React.FC<SingleTableDisplayProps> = ({ dataset, caption }) => {
-    // Guard clause for invalid or empty dataset
+function SingleTableDisplay({ dataset, caption }: SingleTableDisplayProps) {
+    const [query, setQuery] = useState("");
+    const searchId = useId();
+    const searchTerm = query.trim().toLowerCase();
+    const filteredRows = useMemo(() => {
+        const rowsWithIndex = dataset.rows.map((row, index) => ({ row, index }));
+        if (!searchTerm) return rowsWithIndex;
+
+        return rowsWithIndex
+            .filter(({ row }) =>
+                Object.values(row).some((value) =>
+                    value.toLowerCase().includes(searchTerm),
+                ),
+            );
+    }, [dataset.rows, searchTerm]);
+
     if (!dataset || !dataset.columns || dataset.columns.length === 0 || !dataset.rows) {
-        return <p className="py-8 text-center  ">No data available for this table.</p>;
+        return (
+            <p className="rounded-2xl border border-border/70 bg-white/85 px-5 py-8 text-center text-muted-foreground shadow-sm">
+                No data available for this table.
+            </p>
+        );
     }
 
-    const { columns: headers, rows } = dataset;
-
     return (
-        <div className="mt-4 overflow-x-auto  border shadow-md" id='accredited-programs'> {/* Removed w-5xl for better responsiveness */}
-            <Table>
-                {caption && <TableCaption className="py-3">{caption}</TableCaption>}
-                <TableHeader>
-                    <TableRow>
-                        {headers.map((header) => (
-                            <TableHead key={header.field}>{header.label}</TableHead>
-                        ))}
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {rows.length > 0 ? (
-                        rows.map((row, rowIndex) => (
-                            <TableRow key={`row-${rowIndex}`}>
-                                {headers.map((header, colIndex) => {
-                                    // Data is accessed using 'row1', 'row2', ... convention
-                                    // This matches the structure of the 'rows' array in the provided data.
-                                    const cellDataKey = `row${colIndex + 1}`;
-                                    const cellValue = row[cellDataKey] || ''; // Default to empty string if data is missing
+        <div className="space-y-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <h3 className="text-lg font-semibold tracking-tight text-slate-900">
+                        {caption}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        Search any value in this table.
+                    </p>
+                </div>
+                <p
+                    className="text-sm text-muted-foreground"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
+                    {filteredRows.length}{" "}
+                    {filteredRows.length === 1 ? "entry" : "entries"}
+                    {searchTerm && " found"}
+                </p>
+            </div>
 
-                                    return (
-                                        <TableCell
-                                            key={`${header.field}-${rowIndex}-${colIndex}`}
-                                            className={colIndex === 0 ? "font-medium" : ""} // Style first column differently
-                                        >
-                                            {cellValue}
-                                        </TableCell>
-                                    );
-                                })}
-                            </TableRow>
-                        ))
-                    ) : (
-                        <TableRow>
-                            <TableCell colSpan={headers.length} className="h-24 text-center">
-                                No entries found in this table.
-                            </TableCell>
+            <div className="relative max-w-xl">
+                <label htmlFor={searchId} className="sr-only">
+                    Search {caption.toLowerCase()}
+                </label>
+                <Search
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                />
+                <Input
+                    id={searchId}
+                    type="text"
+                    role="searchbox"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search program, code, date, fee, or other value"
+                    className="h-11 rounded-xl border-primary/15 bg-white/90 pl-10 pr-10 shadow-sm"
+                />
+                {query && (
+                    <button
+                        type="button"
+                        onClick={() => setQuery("")}
+                        aria-label="Clear search"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                )}
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white/85 shadow-sm backdrop-blur-sm">
+                <Table>
+                    <TableHeader className="bg-primary/5">
+                        <TableRow className="border-primary/10 hover:bg-transparent">
+                            {dataset.columns.map((column) => (
+                                <TableHead
+                                    key={column.field}
+                                    className="h-12 px-4 font-semibold text-slate-700"
+                                >
+                                    {column.label}
+                                </TableHead>
+                            ))}
                         </TableRow>
-                    )}
-                </TableBody>
-            </Table>
+                    </TableHeader>
+                    <TableBody>
+                        {filteredRows.length > 0 ? (
+                            filteredRows.map(({ row, index: rowIndex }) => {
+                                return (
+                                    <TableRow
+                                        key={`row-${rowIndex}`}
+                                        className="border-border/60 hover:bg-primary/[0.03]"
+                                    >
+                                        {dataset.columns.map((column, columnIndex) => (
+                                            <TableCell
+                                                key={`${column.field}-${rowIndex}`}
+                                                className={
+                                                    columnIndex === 0
+                                                        ? "max-w-[24rem] whitespace-normal px-4 py-3.5 font-medium text-slate-900"
+                                                        : "whitespace-nowrap px-4 py-3.5 text-slate-600"
+                                                }
+                                            >
+                                                {row[`row${columnIndex + 1}`] || ""}
+                                            </TableCell>
+                                        ))}
+                                    </TableRow>
+                                );
+                            })
+                        ) : (
+                            <TableRow>
+                                <TableCell
+                                    colSpan={dataset.columns.length}
+                                    className="h-24 whitespace-normal px-4 text-center text-muted-foreground"
+                                >
+                                    {dataset.rows.length === 0
+                                        ? "No entries found in this table."
+                                        : "No entries match your search."}
+                                </TableCell>
+                            </TableRow>
+                        )}
+                    </TableBody>
+                </Table>
+            </div>
         </div>
     );
-};
+}
 
-// --- Main Exported Component ---
-
-/**
- * Displays multiple datasets (Accredited Programs, UTPRAS, Assessment Info)
- * in a tabbed interface, each with its own table.
- * Uses shadcn/ui components for Tabs and Table.
- */
-export const AccreditedProgramsTable: React.FC<AccreditedProgramsTableProps> = ({
+export function AccreditedProgramsTable({
     utprasData,
     assessmentData,
     programsData,
-    // title prop was removed in a previous version, ensure it's not expected by ProgramsPage
-}) => {
-
-    // Basic check to ensure all required datasets are provided.
+}: AccreditedProgramsTableProps) {
     if (!utprasData || !assessmentData || !programsData) {
-        return <p className="py-8 text-center  ">One or more required data sets are missing.</p>;
+        return (
+            <p className="py-8 text-center text-muted-foreground">
+                One or more required data sets are missing.
+            </p>
+        );
     }
 
     return (
-        <div className="wrapper_wide flex flex-col items-center py-8"> {/* Centering the Tabs component */}
-            <Tabs defaultValue='programs' className="max-w-4xl wrapper"> {/* Control max-width of Tabs */}
-                <TabsList className="grid grid-cols-2 overflow-x-scroll">
-                    <TabsTrigger value="programs">Accredited Programs</TabsTrigger>
-                    <TabsTrigger value="assessment">Accredited Assessment Center</TabsTrigger>
-                </TabsList>
-                <TabsContent value="programs">
-                    <SingleTableDisplay dataset={programsData} caption="List of Accredited Programs" />
-                </TabsContent>
-                <TabsContent value="assessment">
-                    <SingleTableDisplay dataset={assessmentData} caption="Assessment Information" />
-                </TabsContent>
-            </Tabs>
-        </div>
+        <section className="wrapper__wide bg-slate-50 px-4 py-12 md:px-8 md:py-16">
+            <div className="wrapper">
+                <div className="mb-8 max-w-2xl">
+                    <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+                        Accreditation &amp; assessment
+                    </p>
+                    <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
+                        Programs and assessment records
+                    </h2>
+                    <p className="mt-3 text-muted-foreground">
+                        Explore accredited programs and assessment information.
+                        Search by qualification, accreditation number, date, fee,
+                        or another table value.
+                    </p>
+                </div>
+
+                <Tabs defaultValue="programs" className="w-full">
+                    <TabsList className="grid h-auto w-full max-w-2xl grid-cols-2 gap-1 rounded-xl border border-primary/10 bg-white/70 p-1.5 shadow-sm">
+                        <TabsTrigger
+                            value="programs"
+                            className="h-auto min-h-10 rounded-lg px-3 py-2.5 text-center text-xs leading-5 sm:text-sm data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-[#2d7da8] data-[state=active]:text-white data-[state=active]:shadow-sm"
+                        >
+                            Accredited Programs
+                        </TabsTrigger>
+                        <TabsTrigger
+                            value="assessment"
+                            className="h-auto min-h-10 rounded-lg px-3 py-2.5 text-center text-xs leading-5 sm:text-sm data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-[#2d7da8] data-[state=active]:text-white data-[state=active]:shadow-sm"
+                        >
+                            Accredited Assessment Center
+                        </TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="programs" className="mt-6 focus-visible:outline-none">
+                        <SingleTableDisplay
+                            dataset={programsData}
+                            caption="List of Accredited Programs"
+                        />
+                    </TabsContent>
+                    <TabsContent value="assessment" className="mt-6 focus-visible:outline-none">
+                        <SingleTableDisplay
+                            dataset={assessmentData}
+                            caption="Assessment Information"
+                        />
+                    </TabsContent>
+                </Tabs>
+            </div>
+        </section>
     );
-};
+}

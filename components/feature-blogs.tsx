@@ -69,7 +69,7 @@ export const FeatureBlogs = ({
                             key={post.slug}
                             variants={itemVariants}
                             className={cn(
-                                "group relative overflow-hidden aspect-square bg-slate-900",
+                                "group relative aspect-square overflow-hidden rounded-2xl bg-slate-900 shadow-sm",
                                 i === 0 && "sm:col-span-2 lg:col-span-2 lg:row-span-2"
                             )}
                         >
@@ -88,7 +88,7 @@ export const FeatureBlogs = ({
                             <div className="relative z-10 h-full p-6 flex flex-col justify-between text-white">
                                 <div className="flex justify-between items-start">
                                     <CalendarDays className="w-8 h-8 stroke-1 text-secondary opacity-80 transition-transform duration-300 group-hover:-translate-y-1" />
-                                    <div className="h-6 w-6  border border-white/20 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 opacity-0 transition-opacity group-hover:opacity-100">
                                         <ArrowRight className="h-3 w-3" />
                                     </div>
                                 </div>

@@ -59,13 +59,13 @@ export const TeamsProfile = () => {
 
 // Reusable Card Component to keep code clean
 const EmployeeCard = ({ employee }: { employee: any }) => (
-    <div className="border border-primary p-4 text-center h-full bg-white shadow-sm">
+    <div className="h-full overflow-hidden rounded-2xl border border-border/70 bg-white/85 p-4 text-center shadow-sm backdrop-blur-sm">
         <Image
             src={employee.image}
             alt={employee.name}
             width={128}
             height={128}
-            className="mx-auto h-32 w-32 object-cover object-top"
+            className="mx-auto h-32 w-32 rounded-xl object-cover object-top"
         />
         <h3 className="mt-4 font-medium text-slate-900 line-clamp-1">
             {employee.name}

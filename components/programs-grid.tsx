@@ -9,7 +9,7 @@ export default function ProgramsGrid() {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[256px]">
 
                     {/* Dressmaking NC II */}
-                    <Link href="programs/dressmaking-nc-ii" className="flex flex-col justify-end h-64 lg:h-[unset] bg-primary p-6 text-white md:col-span-1 lg:col-span-4 lg:row-span-2">
+                    <Link href="programs/dressmaking-nc-ii" className="flex flex-col justify-end h-64 overflow-hidden rounded-2xl bg-primary p-6 text-white md:col-span-1 lg:h-[unset] lg:col-span-4 lg:row-span-2">
                         <h3 className="text-xl font-semibold">Dressmaking NC II</h3>
                         <p className="mt-2 text-sm text-white/90">
                             Garment construction and sewing skills for fashion and apparel work.
@@ -17,7 +17,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* Automotive Servicing NC II */}
-                    <Link href="programs/automotive-servicing-nc-ii" className="relative h-64 md:h-full lg:col-span-8 flex">
+                    <Link href="programs/automotive-servicing-nc-ii" className="relative flex h-64 overflow-hidden rounded-2xl md:h-full lg:col-span-8">
                         <Image
                             src='/images/programs/mechanic/mechanic1.jpg'
                             alt="Automotive Servicing NC II"
@@ -34,7 +34,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* Driving NC II */}
-                    <Link href="programs/driving-nc-ii" className="relative h-64 lg:col-span-4 flex">
+                    <Link href="programs/driving-nc-ii" className="relative flex h-64 overflow-hidden rounded-2xl lg:col-span-4">
                         <Image
                             src='/images/programs/driving/driving3.jpg'
                             alt="Driving NC II"
@@ -51,7 +51,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* RAC Servicing NC II */}
-                    <Link href="programs/rac-servicing-nc-ii" className="flex flex-col justify-end h-64 lg:h-[unset] bg-primary p-6 text-white lg:col-span-4">
+                    <Link href="programs/rac-servicing-nc-ii" className="flex flex-col justify-end h-64 overflow-hidden rounded-2xl bg-primary p-6 text-white lg:h-[unset] lg:col-span-4">
                         <h3 className="text-xl font-semibold">RAC Servicing NC II</h3>
                         <p className="mt-2 text-sm text-white/90">
                             Installation and maintenance of refrigeration and air-conditioning systems.
@@ -59,7 +59,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* Metal Arc Welding NC II */}
-                    <Link href="programs/shielded-metal-arc-welding-nc-ii" className="relative h-64 lg:col-span-4 flex">
+                    <Link href="programs/shielded-metal-arc-welding-nc-ii" className="relative flex h-64 overflow-hidden rounded-2xl lg:col-span-4">
                         <Image
                             src='/images/programs/welder/welder1.jpg'
                             alt="Shielded Metal Arc Welding NC II"
@@ -76,7 +76,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* Food & Beverage Services NC II */}
-                    <Link href="programs/food-and-beverage-services-nc-ii" className="relative h-64 lg:col-span-8 flex">
+                    <Link href="programs/food-and-beverage-services-nc-ii" className="relative flex h-64 overflow-hidden rounded-2xl lg:col-span-8">
                         <Image
                             src='/images/programs/food/food1.jpg'
                             alt="Food & Beverage Services NC II"
@@ -93,7 +93,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* Agricultural Crops Production NC II */}
-                    <Link href="programs/agricultural-crops-production-nc-ii" className="relative h-64 lg:col-span-8 flex">
+                    <Link href="programs/agricultural-crops-production-nc-ii" className="relative flex h-64 overflow-hidden rounded-2xl lg:col-span-8">
                         <Image
                             src='/images/programs/agricultural/agricultural1.jpg'
                             alt="Agricultural Crops Production NC II"
@@ -112,7 +112,7 @@ export default function ProgramsGrid() {
                     </Link>
 
                     {/* Bread & Pastry Production */}
-                    <Link href="programs/bread-and-pastry-production-nc-ii" className="flex flex-col justify-end h-64 lg:h-[unset] bg-primary p-6 text-white lg:col-span-4">
+                    <Link href="programs/bread-and-pastry-production-nc-ii" className="flex flex-col justify-end h-64 overflow-hidden rounded-2xl bg-primary p-6 text-white lg:h-[unset] lg:col-span-4">
                         <h3 className="text-xl font-semibold">Bread & Pastry Production</h3>
                         <p className="mt-2 text-sm text-white/90">
                             Baking skills for bread, pastries, and commercial food production.

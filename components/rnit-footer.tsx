@@ -1,6 +1,5 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Button } from "./ui/button"
 
 import SealImage from "@/public/images/transparency_seal.webp"
 import RNITLogo from "@/public/RNIT-logo.webp";
@@ -49,6 +48,14 @@ export const Footer = ({
             ],
         },
         {
+            title: "Transparency",
+            links: [
+                { text: "Transparency Directory", url: "/transparency" },
+                { text: "PhilGEPS Posting", url: "/transparency/philgeps-posting" },
+                { text: "Annual Procurement Plan", url: "/transparency/annual-procurement-plan" },
+            ],
+        },
+        {
             title: "Contact Us",
             links: [
                 { text: "Poblacion, Alcantara, Romblon", url: "https://goo.gl/maps/nxYjrUPPdfPnVgx88" },
@@ -62,14 +69,21 @@ export const Footer = ({
     copyright = "© 2026 rnit-tesda.org. All rights reserved.",
 }: FooterProps) => {
     return (
-        <footer className="bg-gradient-to-b from-primary to-primary/95 text-white">
-            {/* Top Section - Brand & Tagline */}
-            <div className="wrapper__wide border-b border-white/10">
-                <div className="wrapper py-16 lg:py-20">
-                    <div className="grid gap-12 lg:gap-16 lg:grid-cols-2">
-                        {/* Left: Logo & Description */}
-                        <div className="flex flex-col space-y-4">
-                            <div className="relative h-16 w-16">
+        <footer className="relative isolate overflow-hidden bg-gradient-to-br from-primary via-[#2d7da8] to-[#1b6084] text-white">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-32 top-12 h-96 w-96 rounded-full bg-sky-300/10 blur-3xl"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-secondary/10 blur-3xl"
+            />
+
+            <div className="wrapper__wide relative z-10 border-b border-white/10">
+                <div className="wrapper grid gap-10 py-12 md:grid-cols-[1.1fr_0.9fr] md:items-center lg:gap-16 lg:py-16">
+                    <div className="flex flex-col gap-5">
+                        <div className="flex items-center gap-4">
+                            <div className="relative h-16 w-16 shrink-0">
                                 <Image
                                     src={RNITLogo}
                                     alt="RNIT Logo"
@@ -78,26 +92,32 @@ export const Footer = ({
                                     sizes="64px"
                                 />
                             </div>
-                            <div className="space-y-2">
-                                <h3 className="text-xl font-bold tracking-wide">Romblon National Institute of Technology</h3>
-                                <p className="text-sm text-white/80 leading-relaxed max-w-md">
+                            <div className="space-y-1">
+                                <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
+                                    Romblon National Institute of Technology
+                                </h2>
+                                <p className="max-w-md text-sm leading-relaxed text-white/75">
                                     Skilling Romblon thru quality TVET Delivery for People's Prosperity
                                 </p>
                             </div>
                         </div>
+                    </div>
 
-                        {/* Right: Seal & Transparency Info */}
-                        <div className="flex flex-col space-y-3 lg:border-l lg:border-white/10 lg:pl-8">
-                            <div className="relative h-20 w-20">
-                                <Image
-                                    src={SealImage}
-                                    alt="Transparency Seal"
-                                    fill
-                                    className="object-contain"
-                                    sizes="80px"
-                                />
-                            </div>
-                            <p className="text-xs text-white/80 leading-relaxed max-w-md">
+                    <div className="flex items-center gap-4 rounded-2xl bg-white/10 p-5 shadow-sm backdrop-blur-sm sm:gap-5 sm:p-6">
+                        <div className="relative h-16 w-16 shrink-0 rounded-full bg-white p-2">
+                            <Image
+                                src={SealImage}
+                                alt="Transparency Seal"
+                                fill
+                                className="object-contain p-2"
+                                sizes="64px"
+                            />
+                        </div>
+                        <div>
+                            <p className="text-sm font-semibold text-white">
+                                Transparency Seal
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">
                                 {tagline}
                             </p>
                         </div>
@@ -105,54 +125,48 @@ export const Footer = ({
                 </div>
             </div>
 
-            {/* Middle Section - Links Grid */}
-            <div className="wrapper__wide border-b border-white/10">
-                <div className="wrapper py-16 lg:py-20">
-                    <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="wrapper__wide relative z-10">
+                <div className="wrapper py-10 lg:py-14">
+                    <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
                         {menuItems.map((menu) => (
-                            <div key={menu.title} className="space-y-4">
-                                <h3 className="text-lg font-semibold tracking-wider uppercase text-white">
+                            <nav key={menu.title} aria-label={menu.title}>
+                                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-white">
                                     {menu.title}
                                 </h3>
-                                <ul className="space-y-3">
+                                <div className="mb-4 mt-3 h-0.5 w-9 rounded-full bg-secondary" />
+                                <ul className="space-y-2.5">
                                     {menu.links.map((link) => (
                                         <li key={link.text}>
-                                            <Button
-                                                asChild
-                                                variant="link"
-                                                className="p-0 h-auto text-white/80 hover:text-white transition-colors duration-200 justify-start text-sm font-normal"
+                                            <Link
+                                                href={link.url}
+                                                target={isExternal(link.url) ? "_blank" : undefined}
+                                                rel={isExternal(link.url) ? "noopener noreferrer" : undefined}
+                                                className="inline-flex text-sm leading-relaxed text-white/70 transition-all hover:translate-x-0.5 hover:text-white focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                             >
-                                                <Link
-                                                    href={link.url}
-                                                    target={isExternal(link.url) ? "_blank" : undefined}
-                                                    rel={isExternal(link.url) ? "noopener noreferrer" : undefined}
-                                                >
-                                                    {link.text}
-                                                </Link>
-                                            </Button>
+                                                {link.text}
+                                            </Link>
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </nav>
                         ))}
                     </div>
                 </div>
             </div>
 
-            {/* Bottom Section - Copyright & Credits */}
-            <div className="wrapper__wide">
-                <div className="wrapper py-8 lg:py-10">
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-                        <p className="text-sm text-white/80">
+            <div className="wrapper__wide relative z-10 border-t border-white/10 bg-black/10">
+                <div className="wrapper py-6 lg:py-7">
+                    <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+                        <p className="text-sm text-white/65">
                             {copyright}
                         </p>
-                        <p className="text-sm text-white/80">
+                        <p className="text-sm text-white/65">
                             Designed by{" "}
                             <Link
                                 href="https://jeromeeeee.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-white hover text-white/80 transition-colors duration-200"
+                                className="font-semibold text-white transition-colors hover:text-secondary"
                             >
                                 Jerome
                             </Link>
