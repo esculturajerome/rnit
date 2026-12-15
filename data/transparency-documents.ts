@@ -44,12 +44,18 @@ export const philgepsPostings: PhilGEPSPosting[] = [
   },
   {
     date: "July 3, 2026",
-    title: "Photocopying machine for instructional use",
+    title: "Printing and photocopying for instructional use",
     documents: [
       {
         type: "Request for Quotation",
         href: documentLink(
           "07-03-2026 Request for Quotation of Phocopying machine for instructional use.pdf",
+        ),
+      },
+      {
+        type: "Request for Quotation",
+        href: documentLink(
+          "07-03-2026 Request for Quotation of Phocopying machine for instructional use-1.pdf",
         ),
       },
     ],
