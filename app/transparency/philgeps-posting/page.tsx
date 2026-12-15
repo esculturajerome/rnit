@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocumentList } from "@/components/document-list";
+import { PhilGEPSPostingList } from "@/components/philgeps-posting-list";
 import { philgepsPostings } from "@/data/transparency-documents";
 
 export const metadata: Metadata = {
@@ -16,13 +16,12 @@ export default function PhilGEPSPostingPage() {
         <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
           PhilGEPS Posting
         </h1>
-        {/* <p className="mt-3 max-w-3xl text-muted-foreground">
-          Procurement-related notices and documents posted by RNIT.
-        </p> */}
+        <p className="mt-3 max-w-3xl text-muted-foreground">
+          Browse procurement notices and supporting documents by title or date.
+        </p>
         <div className="mt-8">
-          <DocumentList
-            documents={philgepsPostings}
-            showDate
+          <PhilGEPSPostingList
+            postings={philgepsPostings}
             emptyMessage="No PhilGEPS postings are available yet."
           />
         </div>

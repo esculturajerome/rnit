@@ -128,6 +128,16 @@ export function RnitNavBar() {
                             asChild
                             className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
                           >
+                            <Link href="/transparency">
+                              Transparency directory
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                        <li>
+                          <NavigationMenuLink
+                            asChild
+                            className="rounded-sm px-3 py-2 text-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
                             <Link href="/transparency/philgeps-posting">
                               PhilGEPS Posting
                             </Link>
@@ -220,6 +230,14 @@ export function RnitNavBar() {
                         <div className="px-3 pt-2">
                           <p className="font-semibold tracking-wide">Transparency</p>
                           <div className="mt-2 flex flex-col border-l border-white/30 pl-3">
+                            <SheetClose asChild>
+                              <Link
+                                href="/transparency"
+                                className="py-2 text-base hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                              >
+                                Transparency directory
+                              </Link>
+                            </SheetClose>
                             <SheetClose asChild>
                               <Link
                                 href="/transparency/philgeps-posting"
